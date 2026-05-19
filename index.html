@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculador de Combinaciones Complejas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="container">
+        <h1>Calculador de Combinaciones</h1>
+        <p class="description">Calcula las combinaciones posibles de dos grupos independientes usando la fórmula $C(n, r) = \frac{n!}{r!(n-r)!}$</p>
+
+        <form id="combinationsForm" novalidate>
+            <fieldset class="group-fieldset">
+                <legend>Grupo 1 (Elementos Principales)</legend>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="n1">Total objetos (n₁):</label>
+                        <input type="number" id="n1" value="59" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="r1">Tomados de (r₁):</label>
+                        <input type="number" id="r1" value="5" min="0" required>
+                    </div>
+                </div>
+            </fieldset>
+
+            <fieldset class="group-fieldset">
+                <legend>Grupo 2 (Powerball / Adicional)</legend>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="n2">Total objetos (n₂):</label>
+                        <input type="number" id="n2" value="35" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="r2">Tomados de (r₂):</label>
+                        <input type="number" id="r2" value="1" min="0" required>
+                    </div>
+                </div>
+            </fieldset>
+
+            <button type="button" id="btnCalcularCombinaciones">Calcular Combinaciones Totales</button>
+        </form>
+
+        <div id="resultadoCombinaciones" class="result-box hidden">
+            <h2>Resultado del Sorteo</h2>
+            <div class="result-details">
+                <p>Combinaciones Grupo 1: <span id="resGrupo1">-</span></p>
+                <p>Combinaciones Grupo 2: <span id="resGrupo2">-</span></p>
+                <hr class="divider">
+                <p class="total-text">Total Combinaciones Posibles:</p>
+                <strong id="totalCombinaciones">-</strong>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
